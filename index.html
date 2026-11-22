@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="swiss">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impulse Data | Feuille de route Lead Data &amp; IA (12 mois)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-height: 100%;
+    overflow: hidden;
+    padding: clamp(4.75rem, 7.8vh, 5.85rem) clamp(1.75rem, 3.4vw, 3.5rem) clamp(1rem, 2vh, 1.65rem);
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+:root {
+    --title-size: clamp(1.55rem, 3.55vw, 3.1rem);
+    --h2-size: clamp(1.2rem, 2.28vw, 1.98rem);
+    --h3-size: clamp(0.88rem, 1.22vw, 1.1rem);
+    --body-size: clamp(0.72rem, 0.92vw, 0.88rem);
+    --small-size: clamp(0.62rem, 0.76vw, 0.73rem);
+
+    --slide-padding: clamp(1.25rem, 2.6vw, 2.5rem);
+    --content-gap: clamp(1.15rem, 2.35vh, 1.8rem);
+    --element-gap: clamp(0.32rem, 0.7vw, 0.68rem);
+}
+
+/* ===========================================
+   THEME PRESETS (Swiss default / Luxury / Bold)
+   =========================================== */
+html[data-theme="swiss"] {
+    --bg-primary: #F7F6F1;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #EFECE4;
+    --text-primary: #111315;
+    --text-secondary: #374151;
+    --text-muted: #525866;
+    --accent-primary: #8C5E12;
+    --accent-secondary: #0F5338;
+    --accent-tertiary: #B91C1C;
+    --pill-bg: rgba(140, 94, 18, 0.10);
+    --pill-emerald-bg: rgba(15, 83, 56, 0.10);
+    --pill-terracotta-bg: rgba(185, 28, 28, 0.09);
+    --border-subtle: rgba(17, 19, 21, 0.14);
+    --border-strong: rgba(17, 19, 21, 0.78);
+    --diagram-plate: #FFFFFF;
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --card-radius: 4px;
+    --shadow-soft: 0 8px 22px rgba(17, 19, 21, 0.06);
+}
+
+html[data-theme="luxury"] {
+    --bg-primary: #0B0F17;
+    --bg-surface: rgba(20, 27, 41, 0.82);
+    --bg-surface-elevated: rgba(29, 39, 58, 0.92);
+    --text-primary: #F5F2EB;
+    --text-secondary: #C6C1B6;
+    --text-muted: #8C94A4;
+    --accent-primary: #D4AF63;
+    --accent-secondary: #34D399;
+    --accent-tertiary: #FB923C;
+    --pill-bg: rgba(212, 175, 99, 0.14);
+    --pill-emerald-bg: rgba(52, 211, 153, 0.14);
+    --pill-terracotta-bg: rgba(251, 146, 60, 0.14);
+    --border-subtle: rgba(212, 175, 99, 0.22);
+    --border-strong: rgba(212, 175, 99, 0.52);
+    --diagram-plate: #F6F5F0;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --card-radius: 10px;
+    --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="bold"] {
+    --bg-primary: #080C14;
+    --bg-surface: rgba(17, 24, 39, 0.9);
+    --bg-surface-elevated: rgba(30, 41, 59, 0.96);
+    --text-primary: #FFFFFF;
+    --text-secondary: #A5B4CB;
+    --text-muted: #7B8BA3;
+    --accent-primary: #F59E0B;
+    --accent-secondary: #22D3EE;
+    --accent-tertiary: #F472B6;
+    --pill-bg: rgba(245, 158, 11, 0.14);
+    --pill-emerald-bg: rgba(34, 211, 238, 0.14);
+    --pill-terracotta-bg: rgba(244, 114, 182, 0.14);
+    --border-subtle: rgba(245, 158, 11, 0.24);
+    --border-strong: rgba(245, 158, 11, 0.65);
+    --diagram-plate: #F6F5F0;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --card-radius: 12px;
+    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ===========================================
+   ATMOSPHERIC BACKGROUNDS & GRID OVERLAY
+   =========================================== */
+.bg-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.16;
+    pointer-events: none;
+}
+html[data-theme="swiss"] .bg-orb {
+    opacity: 0.05;
+}
+.orb-gold {
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, var(--accent-primary), transparent 70%);
+    top: -14vw;
+    right: -10vw;
+}
+.orb-emerald {
+    width: 32vw;
+    height: 32vw;
+    background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+    bottom: -14vw;
+    left: -8vw;
+}
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* ===========================================
+   FIXED HUD / NAVIGATION / THEME SWITCHER
+   =========================================== */
+.deck-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1rem, 3vw, 2.5rem);
+    z-index: 100;
+    background: linear-gradient(to bottom, var(--bg-primary) 55%, transparent);
+    pointer-events: none;
+}
+
+.deck-brand {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    pointer-events: auto;
+    font-weight: 600;
+}
+
+.deck-brand .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.deck-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    pointer-events: auto;
+}
+
+.theme-btn {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.theme-btn.active, .theme-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+    background: var(--bg-surface-elevated);
+}
+.theme-btn.is-on {
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    background: var(--bg-surface-elevated);
+}
+
+.progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    width: 6.67%;
+    z-index: 100;
+    transition: width 0.3s ease;
+}
+
+.nav-dots {
+    position: fixed;
+    right: clamp(0.65rem, 1.5vw, 1.35rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+    z-index: 100;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-subtle);
+    border: 1px solid var(--accent-primary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    padding: 0;
+}
+.nav-dot.active {
+    background: var(--accent-primary);
+    transform: scale(1.35);
+}
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.6rem;
+    margin-top: auto;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    gap: 1rem;
+}
+
+/* ===========================================
+   TYPOGRAPHY & LAYOUT COMPONENTS
+   =========================================== */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-primary);
+    margin-bottom: clamp(0.7rem, 1.35vh, 1.05rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.eyebrow::before {
+    content:"";
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--accent-primary);
+}
+
+h1.hero-title {
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    line-height: 1.08;
+    font-weight: 700;
+    margin-bottom: clamp(0.9rem, 1.8vh, 1.3rem);
+    max-width: 24ch;
+}
+
+h1.hero-title em, h2.slide-title em {
+    color: var(--accent-primary);
+    font-style: italic;
+}
+
+h2.slide-title {
+    font-family: var(--font-display);
+    font-size: var(--h2-size);
+    line-height: 1.14;
+    font-weight: 700;
+    margin-bottom: clamp(0.7rem, 1.35vh, 1.05rem);
+}
+
+.slide-subtitle {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    max-width: 92ch;
+    line-height: 1.46;
+    margin-bottom: var(--content-gap);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.65rem, 1.25vw, 1.1rem);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.6rem, 1.15vw, 1.05rem);
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.5rem, 0.95vw, 0.88rem);
+}
+
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--card-radius);
+    padding: clamp(0.68rem, 1.1vw, 0.98rem);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.highlight {
+    border-color: var(--border-strong);
+    background: var(--bg-surface-elevated);
+}
+
+.card-index {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    color: var(--accent-primary);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.card h3 {
+    font-family: var(--font-display);
+    font-size: var(--h3-size);
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.card-sub {
+    font-family: var(--font-mono);
+    font-size: clamp(0.6rem, 0.72vw, 0.7rem);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-secondary);
+    margin-top: 0.2rem;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.38;
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+    padding-top: 0.28rem;
+}
+
+.pill {
+    font-family: var(--font-mono);
+    font-size: clamp(0.58rem, 0.7vw, 0.69rem);
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--accent-primary);
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-weight: 500;
+}
+
+.pill.emerald {
+    background: var(--pill-emerald-bg);
+    color: var(--accent-secondary);
+}
+
+.pill.terracotta {
+    background: var(--pill-terracotta-bg);
+    color: var(--accent-tertiary);
+}
+
+.ico-inline {
+    width: 0.9em;
+    height: 0.9em;
+    flex-shrink: 0;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--accent-primary);
+    background: var(--pill-bg);
+    padding: 0.06rem 0.28rem;
+    border-radius: 3px;
+}
+
+/* Metrics / KPI bar */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.55rem, 1vw, 0.85rem);
+    margin-top: clamp(0.68rem, 1.3vh, 1rem);
+}
+
+.kpi-box {
+    border-left: 3px solid var(--accent-primary);
+    padding: 0.42rem 0.75rem;
+    background: var(--bg-surface);
+    border-radius: 0 var(--card-radius) var(--card-radius) 0;
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.kpi-val {
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.75vw, 1.55rem);
+    font-weight: 700;
+    color: var(--accent-primary);
+    line-height: 1.08;
+}
+
+.kpi-label {
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+    line-height: 1.32;
+}
+
+/* Banner note (caviarded cleanly on slides >= 5) */
+.banner-note {
+    margin-top: clamp(0.68rem, 1.3vh, 1rem);
+    padding: 0.48rem 0.85rem;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-secondary);
+    border-radius: var(--card-radius);
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    line-height: 1.36;
+}
+
+/* Matrix table */
+.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.7rem, 0.88vw, 0.84rem);
+    background: var(--bg-surface);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+}
+
+.matrix-table th, .matrix-table td {
+    padding: clamp(0.32rem, 0.62vw, 0.54rem) clamp(0.48rem, 0.85vw, 0.78rem);
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+    line-height: 1.32;
+}
+
+.matrix-table th {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-primary);
+    background: var(--bg-surface-elevated);
+    font-weight: 600;
+}
+
+.matrix-table tr:last-child td {
+    border-bottom: none;
+}
+
+.matrix-table .pill {
+    border-radius: 6px;
+}
+
+.col-id {
+    width: 72px;
+    white-space: nowrap;
+}
+
+.col-id code {
+    white-space: nowrap;
+}
+
+.col-weight {
+    width: 92px;
+    white-space: nowrap;
+}
+
+.col-gate {
+    width: 245px;
+}
+
+.td-sub {
+    display: block;
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+.score-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(128, 128, 128, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 999px;
+}
+
+/* Architecture diagram frame */
+.arch-split {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(0.65rem, 1.2vw, 1.1rem);
+    align-items: stretch;
+    margin-top: clamp(0.65rem, 1.35vh, 1.05rem);
+}
+.arch-plate {
+    background: var(--diagram-plate);
+    border-radius: calc(var(--card-radius) + 2px);
+    border: 1px solid var(--border-subtle);
+    padding: 0.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+}
+.arch-plate img {
+    max-width: 100%;
+    max-height: min(49dvh, 490px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.arch-fallback {
+    display: none;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    color: #111315;
+    font-size: var(--small-size);
+    text-align: left;
+    width: 100%;
+}
+.arch-fallback.is-active {
+    display: flex;
+}
+.arch-fallback-title {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #8C5E12;
+    font-size: var(--body-size);
+}
+.arch-fallback-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+}
+.arch-fallback-node {
+    border: 1px solid rgba(17, 19, 21, 0.22);
+    border-top: 3px solid #0F5338;
+    border-radius: 4px;
+    padding: 0.45rem;
+    background: #F7F6F1;
+    line-height: 1.3;
+}
+.arch-lane-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.44rem;
+    justify-content: space-between;
+}
+.arch-lane-stack .card {
+    padding: clamp(0.45rem, 0.72vw, 0.65rem) clamp(0.65rem, 0.95vw, 0.85rem);
+    gap: 0.18rem;
+}
+.arch-lane-stack .card p {
+    font-size: clamp(0.66rem, 0.82vw, 0.78rem);
+    line-height: 1.3;
+}
+
+/* Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide.is-visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+.slide.is-visible .reveal-d1 { transition-delay: 0.07s; }
+.slide.is-visible .reveal-d2 { transition-delay: 0.14s; }
+.slide.is-visible .reveal-d3 { transition-delay: 0.21s; }
+
+/* Mode entretien: contenu intégralement en clair sans aucun flou */
+.teaser-blur .blur-target,
+.blur-target {
+    filter: none !important;
+    opacity: 1 !important;
+    user-select: auto !important;
+}
+.teaser-badge,
+#teaserToggleBtn {
+    display: none !important;
+}
+
+/* ===========================================
+   RESPONSIVE & VIEWPORT SAFETY BREAKPOINTS
+   =========================================== */
+@media (max-height: 860px) {
+    :root {
+        --content-gap: clamp(0.88rem, 1.85vh, 1.25rem);
+        --h2-size: clamp(1.12rem, 2.15vw, 1.82rem);
+        --body-size: clamp(0.7rem, 0.88vw, 0.83rem);
+    }
+    .slide-content {
+        padding-top: clamp(4.15rem, 6.8vh, 4.75rem);
+        padding-bottom: 0.85rem;
+    }
+    .eyebrow { margin-bottom: 0.56rem; }
+    h2.slide-title { margin-bottom: 0.56rem; }
+    .card { padding: 0.6rem 0.82rem; gap: 0.28rem; }
+    .matrix-table th, .matrix-table td { padding: 0.3rem 0.58rem; }
+    .arch-plate img { max-height: 45dvh; }
+}
+
+@media (max-height: 760px) {
+    :root {
+        --slide-padding: clamp(0.7rem, 1.8vw, 1.4rem);
+        --content-gap: clamp(0.68rem, 1.4vh, 0.95rem);
+        --title-size: clamp(1.3rem, 3.1vw, 2.3rem);
+        --h2-size: clamp(1.04rem, 1.95vw, 1.6rem);
+        --body-size: clamp(0.67rem, 0.84vw, 0.78rem);
+        --small-size: clamp(0.58rem, 0.72vw, 0.68rem);
+    }
+    .slide-content {
+        padding-top: 3.75rem;
+        padding-bottom: 0.7rem;
+    }
+    .eyebrow { margin-bottom: 0.45rem; }
+    h2.slide-title { margin-bottom: 0.45rem; }
+    .card { padding: 0.48rem 0.68rem; gap: 0.2rem; }
+    .matrix-table th, .matrix-table td { padding: 0.24rem 0.48rem; }
+    .arch-plate img { max-height: 41dvh; }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.45rem, 1.4vw, 0.95rem);
+        --content-gap: clamp(0.22rem, 0.6vw, 0.45rem);
+        --title-size: clamp(1.05rem, 2.8vw, 1.7rem);
+        --body-size: clamp(0.62rem, 0.8vw, 0.74rem);
+    }
+    .slide-content { padding-top: 0.8rem; }
+    .nav-dots, .deck-topbar { display: none; }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.35rem, 1.2vw, 0.75rem);
+        --title-size: clamp(0.98rem, 2.6vw, 1.45rem);
+        --h2-size: clamp(0.88rem, 2vw, 1.2rem);
+        --body-size: clamp(0.6rem, 0.78vw, 0.7rem);
+    }
+}
+
+@media (max-width: 960px) {
+    .grid-3, .grid-4, .kpi-strip, .arch-split {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4, .kpi-strip, .arch-split, .arch-fallback-flow {
+        grid-template-columns: 1fr;
+    }
+    .deck-brand span:last-child {
+        max-width: 34vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.15s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+@media print {
+    @page {
+        size: 16in 9in;
+        margin: 0;
+    }
+    html, body {
+        width: 16in !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: var(--bg-primary) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        scroll-snap-type: none !important;
+    }
+    .deck-topbar, .nav-dots, .progress-bar, .teaser-badge {
+        display: none !important;
+    }
+    .teaser-blur .blur-target {
+        filter: none !important;
+        opacity: 1 !important;
+    }
+    .slide {
+        width: 16in !important;
+        height: 9in !important;
+        min-height: 9in !important;
+        max-height: 9in !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+    }
+    .slide-content {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 9in !important;
+    }
+    .slide:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+    .grid-2 { grid-template-columns: repeat(2, 1fr) !important; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+    .grid-4, .kpi-strip { grid-template-columns: repeat(4, 1fr) !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+    /* ===========================================
+       PUBLIC LOCKED MODE (SHA-256 + BLUR + NO UNLOCK)
+       =========================================== */
+    .slide-locked-public {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+    .redacted-p {
+      position: relative;
+      display: block;
+      min-height: 1.85em;
+    }
+    .redacted-li {
+      position: relative;
+    }
+    .redacted-cell {
+      position: relative;
+      display: block;
+      min-height: 1.55em;
+    }
+    .redacted-banner {
+      position: relative;
+    }
+    .redacted-hash {
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 0.92em;
+      line-height: inherit;
+      color: var(--text-secondary, var(--ink-secondary, #6b7280));
+      filter: blur(4.5px);
+      opacity: 0.72;
+      user-select: none !important;
+      pointer-events: none !important;
+    }
+    .pill > .redacted-hash,
+    .kpi-val > .redacted-hash {
+      filter: blur(4.2px);
+    }
+    .redacted-p > .redacted-hash,
+    .redacted-cell > .redacted-hash {
+      display: block;
+    }
+    .redacted-banner > .redacted-hash,
+    .redacted-li > .redacted-hash {
+      display: inline;
+    }
+    .redacted-lock {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28rem;
+      font-family: var(--font-mono, monospace);
+      font-size: var(--small-size, 0.7rem);
+      font-weight: 600;
+      color: var(--text-primary, var(--ink-primary, #111315));
+      background: var(--bg-surface-elevated, rgba(246, 245, 240, 0.95));
+      border: 1px solid var(--border-subtle, rgba(17, 19, 21, 0.18));
+      border-left: 2px solid var(--accent-primary, var(--accent-signal, #9A6B16));
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+      z-index: 4;
+      pointer-events: none !important;
+    }
+    .redacted-lock-lg {
+      padding: 0.38rem 0.85rem;
+      font-size: clamp(0.7rem, 0.9vw, 0.84rem);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+    .redacted-banner > .redacted-lock {
+      left: 62%;
+    }
+    .redacted-lock svg {
+      width: 0.85em;
+      height: 0.85em;
+      color: var(--accent-primary, var(--accent-signal, #9A6B16));
+      flex-shrink: 0;
+    }
+    .arch-plate-locked {
+      position: relative !important;
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+    .arch-plate-locked img,
+    .arch-plate-locked .arch-fallback {
+      filter: blur(11px) grayscale(0.25) !important;
+      opacity: 0.45 !important;
+      pointer-events: none !important;
+    }
+    .teaser-badge,
+    #teaserToggleBtn,
+    #archLightbox {
+      display: none !important;
+    }
+    .blur-target {
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    @media (max-width: 620px) {
+      .redacted-p, .redacted-cell { min-height: 1.45em; }
+      .redacted-lock { font-size: 0.52rem; padding: 0.06rem 0.24rem; gap: 0.15rem; }
+      .redacted-banner > .redacted-lock { left: 50%; top: 64%; }
+      .td-redacted .redacted-lock svg { display: none; }
+    }
+    @media print {
+      .slide-locked-public .slide-content > *:not(.eyebrow):not(.slide-title):not(.slide-footer) {
+        display: none !important;
+      }
+      .slide-locked-public .slide-content::after {
+        content: "Contenu stratégique verrouillé dans la version publique GitHub.";
+        display: block;
+        margin-top: 2rem;
+        padding: 1.25rem;
+        border: 1px solid #64748b;
+        font-family: monospace;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></symbol></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-deck-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+    </symbol>
+    <symbol id="ico-deck-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M21 21l-4.35-4.35"></path>
+        <path d="M11 8v6M8 11h6"></path>
+    </symbol>
+</svg>
+
+<header class="deck-topbar" aria-label="Contrôles de présentation">
+    <div class="deck-brand">
+        <span class="dot"></span>
+        <span>IMPULSE DATA // LEAD DATA &amp; IA (T1 À T4)</span>
+    </div>
+    <div class="deck-controls">
+        <button class="theme-btn active" type="button" data-set-theme="swiss" title="Thème Swiss Strategy (Défaut)">01 · Swiss Strategy</button>
+        <button class="theme-btn" type="button" data-set-theme="luxury" title="Thème Executive Dark">02 · Executive Dark</button>
+        <button class="theme-btn" type="button" data-set-theme="bold" title="Thème Bold Signal (Keynote)">03 · Bold Signal</button>
+        
+    </div>
+</header>
+
+<nav class="nav-dots" id="navDots" aria-label="Navigation par slide"></nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<main id="deck">
+
+    <!-- ===================================================
+         SLIDE 01: COUVERTURE / PROPOSITION DE VALEUR
+         =================================================== -->
+    <section class="slide is-visible" data-slide="1">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">01 · Cadrage exécutif et feuille de route à 12 mois</span>
+            <h1 class="hero-title reveal reveal-d1">
+                Transformer le lac de <em class="nowrap">850 000 dossiers</em> d'Impulse Data en moteur de missions facturables
+            </h1>
+            <p class="slide-subtitle reveal reveal-d2">
+                Passer d'un stockage fiscal annuel concurrencé par la gratuité de La Source à une couche sémantique multi-ERP et un serveur MCP déterministe sur AWS Europe, sans calcul confié au LLM ni mobilisation des cabinets pendant la période fiscale.
+            </p>
+            <div class="kpi-strip reveal reveal-d3">
+                <div class="kpi-box">
+                    <div class="kpi-val">850 000+</div>
+                    <div class="kpi-label">Dossiers PME sur 700+ codes NAF (24% du portefeuille OEC, cap 1 M en 2027)</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-val">18 associés</div>
+                    <div class="kpi-label">17 réseaux comptables et fulll (PA n° 0095, ISO 27001/27701)</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-val">3 POCs / 4 couloirs</div>
+                    <div class="kpi-label">7 invariants AD-01 à AD-07: purge drop-at-edge et MCP 2026-07-28</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-val">12 mois (T1 à T4)</div>
+                    <div class="kpi-label">Prise de poste fév.-mars 2027, de l'assainissement T1 au déploiement T4</div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>IMPULSE DATA | PROPOSITION TECHNIQUE ET PRODUIT LEAD DATA &amp; IA</span>
+                <span>Flèches / Espace: naviguer | [T] thème | 01 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 02: DIAGNOSTIC MARCHÉ ET DOMAINE COMPTABLE
+         =================================================== -->
+    <section class="slide" data-slide="2">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">02 · Diagnostic marché et domaine comptable</span>
+            <h2 class="slide-title reveal reveal-d1">Pourquoi l'accumulation de <em>FEC bruts</em> ne suffit plus fin 2026</h2>
+            <p class="slide-subtitle reveal reveal-d2">
+                Impulse Data couvre près d'un quart des 3,5 millions d'entreprises suivies par la profession (marché OEC de 16 à 17 Md EUR). Trois pressions simultanées exigent de convertir ce stock en usages conseil.
+            </p>
+            <div class="grid-3 reveal reveal-d3">
+                <div class="card">
+                    <span class="card-index">CONSTAT DOMAINE // CONCURRENCE GRATUITE</span>
+                    <h3>La Source banalise le FEC annuel</h3>
+                    <p>Le CNOEC diffuse gratuitement près de 800 000 FEC via Diagnostic FEC et Jedataviz Initial. Sans fraîcheur hebdomadaire ni intégration au travail des conseillers, le collaborateur retombe sur Excel ou contourne par ChatGPT (70% des praticiens IA, 54% des cabinets sans gouvernance).</p>
+                    <div class="tag-row">
+                        <span class="pill">70% usage ChatGPT</span>
+                        <span class="pill">ExpertCHAT suspendu</span>
+                    </div>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">DOUBLE CHOC 2027 // CONTINUITÉ ET SAISONNALITÉ</span>
+                    <h3>PCG 2025, NAF 2025 et tunnel fiscal</h3>
+                    <p>Le règlement ANC 2022-06 (suppression des comptes 79, reclassement 657/757 et 747) et la bascule NAF 2025 (un tiers des codes éclatés) faussent l'EBE sur 5 ans. En parallèle, 56% des équipes travaillent hors horaires de février à mai.</p>
+                    <div class="tag-row">
+                        <span class="pill emerald">Gel fiscal fév.-mai</span>
+                        <span class="pill">Tenue 60-70% vs Conseil 40-60% marge</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="card-index">EXPOSITION ET DÉPENDANCE // CADRE LÉGAL</span>
+                    <h3>Risque FEC et asymétrie fulll</h3>
+                    <p>L'arrêt du Conseil d'État du 13 février 2026 maintient les bases pseudonymisées sous RGPD, sous peine de secret pénal (art. 21 ord. 1945). L'entrée de Visma chez fulll le 10 mars 2026 (éditeur de Lya et Silverfin) impose de garder code et MCP sous Git Impulse Data.</p>
+                    <div class="tag-row">
+                        <span class="pill terracotta">Arrêt CE 13/02/2026</span>
+                        <span class="pill terracotta">Data Act 12/01/2027</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>RECONNAISSANCE MARCHÉ ET DOMAINE (MR / DR / UV)</span>
+                <span>02 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 03: BENCHMARK CONCURRENTIEL INTERNATIONAL
+         =================================================== -->
+    <section class="slide" data-slide="3">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">03 · Benchmark concurrentiel et avantage asymétrique</span>
+            <h2 class="slide-title reveal reveal-d1">Positionnement face aux <em>modèles européens</em> et anglo-saxons</h2>
+            <p class="slide-subtitle reveal reveal-d2">
+                Aucun acteur comparé ne réunit simultanément un lac national sur un seul plan comptable, une gouvernance multi-ERP neutre entre réseaux concurrents et un serveur MCP déterministe.
+            </p>
+            <table class="matrix-table reveal reveal-d3">
+                <thead>
+                    <tr>
+                        <th>Acteur comparé</th>
+                        <th>Échelle et modèle data</th>
+                        <th>Couche IA et ouverture MCP</th>
+                        <th>Enseignement direct pour Impulse Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>La Source (CNOEC / ECMA)</strong><span class="td-sub">Référentiel ordinal FR</span></td>
+                        <td>~800 000 FEC annuels gratuits, photographie post-liasse.</td>
+                        <td>Diagnostic FEC et Jedataviz; <code>ExpertCHAT</code> suspendu.</td>
+                        <td><span class="pill">Différenciation</span> Démontrer le gain de la fraîcheur hebdo/e-facturation et de l'annexe art. 151.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DATEV eG (Allemagne)</strong><span class="td-sub">40 300 membres, 1,65 Md EUR</span></td>
+                        <td>Pool &gt; 1 M d'entreprises sur ~500 secteurs WZ 2025.</td>
+                        <td>IA interne, aucun MCP officiel (passerelle tierce Klardaten).</td>
+                        <td><span class="pill terracotta">Alerte ergonomie</span> Une masse coopérative échoue à l'usage sans interface fluide (Trustpilot 1,9/5).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Silverfin / Visma (Europe)</strong><span class="td-sub">&gt; 1 000 cabinets, 300 M EUR</span></td>
+                        <td>Normalisation multi-ERP cloisonnée par cabinet, zéro lac commun.</td>
+                        <td>Silverfin Assistant et Insights, aucun MCP public.</td>
+                        <td><span class="pill terracotta">Souveraineté</span> Actionnaire minoritaire de fulll: sanctuariser la couche sémantique chez Impulse Data.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Validis (RU / États-Unis)</strong><span class="td-sub">&gt; 100 grands cabinets d'audit</span></td>
+                        <td>Extraction ponctuelle GL/AP/AR sur 100+ ERP, zéro pool sectoriel.</td>
+                        <td>Validis MCP lecture seule, SSO, calculs 100% serveur.</td>
+                        <td><span class="pill emerald">Modèle MCP</span> Zéro calcul confié au LLM: exposer uniquement des agrégats audités.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Syft Analytics / Xero</strong><span class="td-sub">&gt; 120 000 entités mondiales</span></td>
+                        <td>Benchmarking mondial dispersé (&gt; 5 pairs), racheté 70 M USD.</td>
+                        <td>Analytics IA et Xero MCP limité aux API d'un tenant.</td>
+                        <td><span class="pill emerald">Densité nationale</span> Impulse Data concentre 7x le volume de Syft sur le seul PCG français.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-footer">
+                <span>BENCHMARK INTERNATIONAL (CR): LA SOURCE, DATEV, SILVERFIN, VALIDIS, SYFT</span>
+                <span>03 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 04: VERTICAUX PILOTES ET COUVERTURE MULTI-ERP
+         =================================================== -->
+    <section class="slide" data-slide="4">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">04 · Verticaux pilotes et couverture multi-ERP</span>
+            <h2 class="slide-title reveal reveal-d1">Trois <em>verticaux d'ancrage</em> et un socle unifié sur 17 réseaux</h2>
+            <p class="slide-subtitle reveal reveal-d2">
+                Plutôt que d'étalonner d'emblée 7
+00 codes NAF, les trois POCs concentrent le T1 et le T2 sur 20 codes NAF à forte densité dans les portefeuilles associés, reliés à un pipeline multi-ERP neutre.
+            </p>
+            <div class="grid-4 reveal reveal-d3">
+                <div class="card highlight">
+                    <span class="card-index">VERTICAL 01 // BTP ET NÉGOCE</span>
+                    <h3>Tensions BFR et sinistralité</h3>
+                    </span>
+                    <h4 class="card-sub">Enjeux métier</h4>
+                    <p >Premier foyer parmi les 70 000 à 72 000 défaillances annuelles. Situations de travaux tendues, retards de paiement et éclatement fort en NAF 2025.</p>
+                    <h4 class="card-sub">Offre conseil</h4>
+                    <p >Avenant de suivi trimestriel de trésorerie et d'encours fournisseurs (marge pôle 40 à 60%).</p>
+                    <div class="tag-row"><span class="pill emerald">Priorité T2-T3</span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">VERTICAL 02 // HCR ET COMMERCE</span>
+                    <h3>Saisonnalité et ratio matières</h3>
+                    </span>
+                    <h4 class="card-sub">Enjeux métier</h4>
+                    <p >Marges nettes serrées où un FEC annuel de La Source arrive 6 à 9 mois trop tard pour corriger un dérapage salaires ou achats.</p>
+                    <h4 class="card-sub">Offre conseil</h4>
+                    <p >Alertes hebdomadaires puis suivi mensuel e-facturation sur énergie et matières premières.</p>
+                    <div class="tag-row"><span class="pill">Réactivité hebdo</span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">VERTICAL 03 // SERVICES B2B ET AGRI</span>
+                    <h3>Impact PCG 2025 et ECF</h3>
+                    </span>
+                    <h4 class="card-sub">Enjeux métier</h4>
+                    <p >Forte sensibilité aux reclassements ANC 2022-06 (subventions 747, cessions 657/757) et appétence élevée sur l'audit ECF et pré-cession.</p>
+                    <h4 class="card-sub">Offre conseil</h4>
+                    <p >Dossiers d'amorçage dès juin 2027 sur des avenants article 151 de 1 500 à 4 000 EUR.</p>
+                    <div class="tag-row"><span class="pill terracotta">Amorçage juin 2027</span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">SOCLE MULTI-ERP // 17 RÉSEAUX</span>
+                    <h3>Au-delà du périmètre fulll</h3>
+                    </span>
+                    <h4 class="card-sub">Vague 1 (T1)</h4>
+                    <p >Flux natif fulll (PA n° 0095), passerelle Chift, dépôt S3 FEC 18 colonnes (LPF art. A.47 A-1) et une API prioritaire (Pennylane ou Cegid Loop).</p>
+                    <h4 class="card-sub">Vague 2 (T4)</h4>
+                    <p >Extension ACD, MyUnisoft et Silae après stabilisation du bouclier N1 FR-14.</p>
+                    <div class="tag-row"><span class="pill emerald">&ge; 80% pilotes dès T1</span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>ANCRAGE SECTORIEL ET INTEROPÉRABILITÉ MULTI-ERP (18 ASSOCIÉS)</span>
+                <span>04 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 05: LES 3 POCS PILOTES SÉQUENCÉS
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="5">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">05 · Portefeuille des 3 POCs pilotes sur 12 mois</span>
+            <h2 class="slide-title reveal reveal-d1">Trois preuves de concept empilées au rythme du <em>calendrier fiscal</em></h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">dff050 9cf 408097 09 426ed1f 57b3463d9 dbcc3 9e2e2223 ef e90af3ea 3bfd 8b37c2 10ab947 60 34aa ad3bc4d221 e09 14dae1562fe274 5927a55133 b4b92 68cfd84 39 0c2 8b453</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-3 reveal reveal-d3">
+                <div class="card">
+                    <span class="card-index">POC #1 // FONDATIONS T1 (FÉV. À MAI 2027)</span>
+                    <h3>Continuité PCG/NAF 2025 et purge</h3>
+                    </span>
+                    <h4 class="card-sub">Périmètre technique</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">9a127058a 0250c1 486832 7d8 1e a3 b 33af 71e0f730 ff f9383 1d 290 d3186 1d415b8c22 adab5 dc8 49172df 2d4 ec 4a47e59c e39043 cccf3 724dd8fa</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Garantie de livraison</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">9594b4c9 978e0535 b4e fcca9af1 f<code>980991f9a580</code>1 b7fd0 d458 bd b6aa39f0af4ed b3 a9 b31de b d0d 78e 98 c 3d e5cd2b96 4ed9b8d d57e48 27e c b5ce56</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">d1648 101617 9166</span></span><span class="pill"><span class="redacted-hash">82 7133bdc7a 247ddf4e</span></span></div>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">POC #2 // QUICK-WIN T2-T3 (JUIN À SEPT. 2027)</span>
+                    <h3>Copilote MCP rendez-vous bilan</h3>
+                    </span>
+                    <h4 class="card-sub">Périmètre technique</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">570d840 1f0 680365 fe5caec7b 09fee <code>bf19a62d98</code>3 e 3 3985c3 cd3737c 3500d 8d7 781f9f 0a1f8 84b 5c 87b 3876 3356 2a078b4 9cf 449e26d47 fe dd917d5</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Livrable conseil</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">ddde a2d93 31c5 40 afaf0 61 1 48143c0 37 4fdf02 34a34e8 58d c09117b3 1fc86 7 eed1f6 6f96 ed41fc7 c1e 5cfc05130 6e8e1c1 6fbe 74f676 50 340 adfb 08d7</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">aa844 9700bb 691c</span></span><span class="pill terracotta"><span class="redacted-hash">e c bd 91cc6de3 a2467cf</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">POC #3 // RADAR T3-T4 (SEPT. 2027 À FÉV. 2028)</span>
+                    <h3>Radar trésorerie e-facturation et N1</h3>
+                    </span>
+                    <h4 class="card-sub">Périmètre technique</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">fd07 153141a874 313 3 18da63bac7614a 5 16b710f <code>9a02 96d1</code> 4d 608 20f3dfbab19 d8551d42d 570 21113dd44 61bde12d9211 eb 446d 97 e682b7a7 d17b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Livrable exploitation</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">b95 d8 c4b07d2 a0e5a e13 4205a15 c5 bb ccfa 9d9201dd8c 85c51 323794d2 5b02 192 92 310107bbe5e2a e366 7a 4a0 a43 83da11 e5 a834 012 26ff1a0c4 c3a</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">040a5 bcb5de f42d</span></span><span class="pill"><span class="redacted-hash">14f2c 2a0f00a21 89144</span></span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>PORTEFEUILLE DE 3 POCS SÉQUENCÉS (T1 À T4)</span>
+                <span>05 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 06: GRILLE DE SCORING SUR 100 POINTS
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="6">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">06 · Framework de qualification et d'arbitrage</span>
+            <h2 class="slide-title reveal reveal-d1">Grille sur <em>100 points</em> et 5 vetos éliminatoires pour protéger le Lead</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">c1ae 47d aec90caf 1ce 2c e0b0b213a 4cec44 2e1 f940258 0c447 d0687e 46 8b70fa639f 72e b 62d1 9a06f777 bf7bfc4931261 d6 5 1fb1b 0ad6a6c 6<code>c9077e5</code> 6 <code>915f667</code>24</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <table class="matrix-table reveal reveal-d3">
+                <thead>
+                    <tr>
+                        <th>Axe d'évaluation</th>
+                        <th class="col-weight">Poids</th>
+                        <th>Critères d'instruction en commission</th>
+                        <th>Seuil et veto rattaché</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Revenus conseil et écart au gratuit</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>4b 399</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash">686c4090a91f3 1408d2 30 19bbcf d3 fa28822 acb8 263 829bea 8b 6 7cbc 04cf 74 42b0b1 ce53 f2f 6d1b67 19 bac834 4b f5 a21c3c4f</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald">f2ad046e 73bb12b23c</span> <code>06d57f0</code> 5fad 4e ddd381ea</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Faisabilité autonome et FinOps</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>55 dfc</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash">90422354 46a 6d f0e6d5 28e5 84 97 2a 2b86b839 eea 209c2a678e ecfb 71bed3 0e1f4a9 d3 2 fd8 75 b50d 68845dba f889c71e 22a98 d 66e7 ed28ddb0a9f</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill">b703c6 7f5 bcdec3</span> <code>6ba5d</code>9 <code>92bb31</code></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Conformité et exactitude zéro calcul</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>e4 397</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash">00755 66b 36472 8e8efc 4a 929130815987 e7189a 5354a c e1 3 f 1 07 6 b a 271a 6bc3 339 2e87a 21 b76825 b739 8b199fc 6b 702 5c5b 1df</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill terracotta">715ffb00f 8282</span> <code>f6da4ab</code>c <code>6a4bca1</code>1 <code>3bedf09</code></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Fenêtre fiscale et équité multi-ERP</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>39 874</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash">fc47 148661fec3a27 424 a075e2f 55540d383d df 5b9a781 a a8e ad 242bb458493e8 b07bfd2c8 43583a6 3f 2485a a79c91</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill">bf1 cef1cd6b</span> <code>dec2ece</code></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="kpi-strip reveal reveal-d3">
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">b12 ae 1 ac0</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">b6c 5 f9248 002 e 18dd0 ea7 7 5fd2 2d38e80 4f42 9975</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">f566d0cc 72 7 54</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">5082820147 16bd0 7542 5709791b 3d830 d90 2d78 025c3cf c2 b60</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">ec45fc 8 3c</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">84fce 6cb42f b315538 f946 b623b343 d7 a6b63c74c6a 449d4 f275 45e232fc78c</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">2 f875d 7c0de0d</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">b0cb098 fa1dad3f 51e2 549 b97c 18 7cb91 e6 a5f2fc6 3 73e4566 c3b99</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+            </div>
+            <div class="slide-footer">
+                <span>GRILLE D'ARBITRAGE PRODUIT (04_PRD.MD §3)</span>
+                <span>06 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 07: SCHÉMA D'ARCHITECTURE ET 4 COULOIRS
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="7">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">07 · Schéma d'architecture cible et topologie 4 couloirs</span>
+            <h2 class="slide-title reveal reveal-d1">Séparer l'infrastructure <em>fulll</em> du code Python et MCP Impulse Data</h2>
+            <div class="arch-split reveal reveal-d2">
+                <div class="card highlight" role="button" tabindex="0" style="padding: 0.55rem; display:flex; flex-direction:column; justify-content:space-between; cursor: default;" title="Cliquer pour agrandir le schéma en plein écran">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; padding:0 0.25rem; gap:0.5rem;">
+                        <span class="card-index">TOPOLOGIE AWS EUROPE // SOCLE FULLL ET GIT IMPULSE DATA</span>
+                        </span>
+                    </div>
+                    <div class="arch-plate arch-plate-locked"><span class="redacted-lock redacted-lock-lg" title="Architecture verrouillée (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Schéma verrouillé (présenté en entretien)</span></span>
+                        <img id="archDiagramImg" src="architecture.png" alt="Architecture cible plateforme data et serveur MCP Impulse Data" />
+                        <div id="archFallbackBox" class="arch-fallback">
+                            <div class="arch-fallback-title">Schéma cible (architecture.png): 5 blocs de gauche à droite</div>
+                            <div class="arch-fallback-flow">
+                                <div class="arch-fallback-node"><strong>1. Sources</strong><br>ERP multi-cabinets et flux Factur-X/UBL PA 0095 (lecture seule AD-07)</div>
+                                <div class="arch-fallback-node"><strong>2. Sas Python (Git)</strong><br>Normalisation, classement 791, purge drop-at-edge (AD-02), bouclier N1</div>
+                                <div class="arch-fallback-node"><strong>3. Socle fulll</strong><br>Snowflake UE (STAGING, CORE_NORM, MART &lt; 200 Mo, AUDIT_LOG)</div>
+                                <div class="arch-fallback-node"><strong>4. Couche MCP (Git)</strong><br>Miroir chaud &lt; 100 ms, OAuth 2.1, 6 outils, secret N&ge;5, Bedrock UE</div>
+                                <div class="arch-fallback-node"><strong>5. Consommation</strong><br>Thin Web Client OIDC, annexes art. 151, Power BI Import, Référent N1</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.3rem; padding:0 0.25rem; font-family:var(--font-mono); font-size:var(--small-size); color:var(--text-muted); gap:0.5rem;">
+                        <span>ERP/PA &rarr; Sas Python drop-at-edge &rarr; Snowflake Batch &rarr; Miroir chaud &rarr; MCP 6 outils</span>
+                        <span>AWS eu-west-3</span>
+                    </div>
+                </div>
+
+                <div class="arch-lane-stack">
+                    <div class="card">
+                        <span class="card-index">COULOIR 1 // INGESTION PYTHON (T1)</span>
+                        <h3>Sas drop-at-edge et bouclier N1</h3>
+                        </span>
+                        <p  class="redacted-p"><span class="redacted-hash">9653b1d00ac1b f126202ded168242 8b1a78861c 510a adf74e98 a36a637 59c56 bd6a38fc 85d 97ee9e83 a<code>1c570</code>b 8d9cb 22a8 c5 bc1a316 a8 <code>63f73</code>3</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    </div>
+                    <div class="card highlight">
+                        <span class="card-index">COULOIR 2 // SNOWFLAKE BATCH (T1)</span>
+                        <h3>Socle infogéré fulll et dbt sobre</h3>
+                        </span>
+                        <p  class="redacted-p"><span class="redacted-hash">d90b79 <code>17c92a471</code> 88 <code>c2b5b3d6c045a9</code> 8c 088 3bb ae aaf a183 dce3e92 <code>00160143b9d0 aaa</code>30 505db3e6 817a4ef838 c2 6b29c19f 9 7c1925</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    </div>
+                    <div class="card">
+                        <span class="card-index">COULOIR 3 // MCP ET PORTAIL UE (T2)</span>
+                        <h3>Miroir chaud et 6 outils lecture seule</h3>
+                        </span>
+                        <p  class="redacted-p"><span class="redacted-hash">87b1d940 3110433ea61b3a97d 99 446 d11a e3eaa8e 292 <code>e40bea0f62</code>3 cac945 dd6da 0fe7516a81 312 a079ad2 b3 fe b4f8 6ff 77e658 7b22e</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    </div>
+                    <div class="card">
+                        <span class="card-index">COULOIR 4 // E-FACTURATION ET BI (T3-T4)</span>
+                        <h3>Pipeline SQS PA 0095 et Power BI Import</h3>
+                        </span>
+                        <p  class="redacted-p"><span class="redacted-hash">10ea a61b2fd7b f8798653e591 a8 102 eb9f3c4604e 24c0df 91e9 f1f71 c6 1c 0693 95e25f 65 e5b 90 a2c4885 02645b <code>33257</code>1</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>ARCHITECTURE EN COUCHES DÉCOUPLÉE (05_ARCHITECTURE.MD) | CLIQUER SUR LE SCHÉMA POUR ZOOMER</span>
+                <span>07 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 08: ARCHITECTURE SPINE ET 7 INVARIANTS AD-01..07
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="8">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">08 · Architecture Spine: les 7 invariants techniques</span>
+            <h2 class="slide-title reveal reveal-d1">Sept verrous non négociables (<em>AD-01 à AD-07</em>) durcis par le stress-test</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">cfa520 6b0c46393 6e93234 ff be0f51 6c06d1b114 079ad5fb39555 536660666 f3 0f137c59c 06b26bc7b 747f 06 f2fe718 b85 121b2b47b 181a21db0d0</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <table class="matrix-table reveal reveal-d3">
+                <thead>
+                    <tr>
+                        <th class="col-id">ID</th>
+                        <th>Invariant d'architecture</th>
+                        <th>Règle d'implémentation durcie (après stress-test) <span class="pill" style="margin-left:0.35rem;"><svg class="ico-inline" aria-hidden="true"><use href="#ico-deck-lock"></use></svg><span>Dévoilé en séance</span></span></th>
+                        <th class="col-gate">Risque éliminé</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-id"><code>AD-01</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>5647 68893b f8 b60f ac1 9dca2 458</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >c a28b2f bc3b49a4 62e963f cb93e 8eb54 <code>9cdef6e0e4cbd2f548124cf</code>a7 f88e8 9c9f9a 518 14bcd93 2e 6b3698a810 <code>10b8b944a85f2</code> d6d4d14c ee87 5ec020f9</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald">a685 d3489b 3 9a77 4d54410 db538</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-02</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>0e4d3 24f e33528a01049 93 9a8 cd</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >9e98505a6a8 6a68b90d <code>d64e99e7304</code>a<code>e174889290</code>9<code>05e26e21</code> 3bdb1 <code>9d639c508e25c2</code>4 c6149fd08d4 4d61 810 0c057 f7a aee53953f950a</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald">1afd9 9a231 2f88f8 03 55e8d26d577</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-03</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>24e1 f0685ed 43 78f593 4b331 5fca</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >98053 30ebce22 a1c <code>670e585499</code>4 c 15 1 b3 25 5e583 6ad69ff01 0 30 48 cde9ab1b9 5 ee62 a38a140a 658e8b36 cc9 4b 1c890 095d31 9a44</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill">d96f ef53579036 c8 fc6f9210 0421 f8</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-04</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>646401d6df 6 f90 5b 901a7b24 a ef461</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >c1ae0aec6382 883290 ee699 0c67 9e743b dea1c7108 48051 <code>c2522d2ce8</code> a<code>fc30ad4718e3</code>d8 6 af48d be cae1f7f 7bc1af4049e44 61 af5 4141 1f</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald">af6f4 3aa 3 79e6 2b 71f4 f1bf635</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-05</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>bc568f7c62f4 2ff2 56 f7 b11b 3e8</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >2772043 1d4 a7c2 47 9be 170b 2c8 d2de690 529df 67e42ca f7 8d7 78659e 82d5c ae769cae 3f14 5fb 42bbee 511 6414 1 8ea9a2210 721 32 e2c2 dc9f168c</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill terracotta">8cd03f369af4 1adc5 3e a7 bc2 8155 80</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-06</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>8397a3ef adf7ad b1 d7765e 34531</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >ba4c1f525 71 29aef c2d f0c acf8 3063595 0fa be3866ec4 a86b07 ffb 5 9e2 054 c2d10 d9 fcc001 c 08 c1 fd9912c f7a01cbbebd e57e1 0 fa87 5bb791e3b42</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill">f3faa62 6e0 77 7899 949a3 8448e451</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><code>AD-07</code></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>435a431 21ab8 b92 fd c554dcfc 1c</strong></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span >5290 e732ea19 36a4 <code>bb844</code> d0 17c 1aa9 322a 67e b4b 5243d1b3 0c 8 853c4 4f7 6691bd195 b0f 45e4ae730 f 8f1 42 d8cb9 <code>da020cff</code>3</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald">96f6f9ff4b a b 2292 7430 e05151</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-footer">
+                <span>INVARIANTS D'ARCHITECTURE DURCIS (05_ARCHITECTURE.MD &amp; 06_STRESS_TEST.MD)</span>
+                <span>08 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 09: CYCLE POC EN 4 ÉTAPES ET CONTRE-MÉTRIQUES
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="9">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">09 · Exécution des POCs, North-Star et contre-métriques</span>
+            <h2 class="slide-title reveal reveal-d1">Un cycle en <em>4 jalons</em> gouverné par la conversion et des garde-fous</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">85 8a930d62aa <code>1b688</code> 7b938b044 01 accd76ab33 23 820ab 5<code>5290dc</code>3 86 a33a9211 9a 565 3c0 1f819ecb 86dfaf7 00a 9f173d 5<code>818b88</code>88 7ae94db4 f38 287fd8 44c4c3ae5456e9d9 550aa66c63e</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-4 reveal reveal-d3">
+                <div class="card">
+                    <span class="card-index">ÉTAPE 1 (2 SEM.) // CADRAGE</span>
+                    <h3>Audit entrées et SLA</h3>
+                    </span>
+                    <h4 class="card-sub">Livrables</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">bf9824a30f43 5f6b1012d 2af77 42a7bf3c 081 8589 2d ff 51a6e0e03 0bccc7390 7b3124 0f e8 6ff221256 b4e835254091c b8d7d8</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Porte de passage</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">35b28f2 9f2879cb 02ec9 4d 179e8f20 60 e7262a</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                </div>
+                <div class="card">
+                    <span class="card-index">ÉTAPE 2 (4 À 6 SEM.) // BUILD</span>
+                    <h3>Recette corpus piégé</h3>
+                    </span>
+                    <h4 class="card-sub">Livrables</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">3bc58afa6c34a 34650d981f c24b 6389 9216 <code>9d777e</code> d61 1f5e fac 1b 270 efc1be5cf 74 ade 7a5 1cb1187b83007 ea968 16c07772c</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Porte de passage</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">d876f 3534 c e21d e7da5 2fd 80 a208a1a351 6fe562 4cc7</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">ÉTAPE 3 (3 À 4 SEM.) // PILOTE</span>
+                    <h3>Cohorte fermée 8-10 cabinets</h3>
+                    </span>
+                    <h4 class="card-sub">Livrables</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">b6acf6dc8 32fe 2cc66aa b91d2
+d9 17e 0 bf 38df8a821e0 23f a1cc a7f5 f9bbc9ed46a30e7 a46b6 <code>5f016ebf</code> d0 f87e773e4</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Porte de passage</h4>
+                    <p  class="redacted-p"><span class="redacted-hash"><code>ab8b8</code> e7 dcf 963927 d3 aede 829f86055868f <code>c00b4877e</code>9</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                </div>
+                <div class="card">
+                    <span class="card-index">ÉTAPE 4 (2 SEM.) // VERDICT</span>
+                    <h3>Scale ou coupe-circuit</h3>
+                    </span>
+                    <h4 class="card-sub">Livrables</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">ba299635c46d14 08c 9a 9257d91 a742 01c 6ddd6 25 e617 d1 19d45f9 1563 ec7 7<code>bf08b</code>a 1 6c778 208a78cfa 4<code>e2be0</code>a1</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Porte de passage</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">fddc9ab 3b 5 3b1 d6 9fcd c5 4e64 bcfeeb116433806</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                </div>
+            </div>
+            <div class="kpi-strip reveal reveal-d3">
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">f2b3bb 2 75894f</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">47ba92ca02b ff a57 4ec0446159 2 c 05d b6e18 36b524 c d03fbb57 a305 fe8</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">361b27e a5e2 c7bc4</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">3d7bd42d3 4494790 5bca511a9662d4 da47 78160 8f8b79694 d62ed3 9ff25e9</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">94aca79 7 df396</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">d 7a8 2516bdaffa 47 772d 441281a6d3 1 8d 5 7 f a7 2 9 b dff</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+                <div class="kpi-box"><div class="kpi-val"><span class="redacted-hash">88b52e 6 051dbd</span></div><div class="kpi-label redacted-cell"><span class="redacted-hash">d0 d ef3 b0 bf380 d6d2 d1 14b06b 5bd18b6b9bc 64 0a96 e0fa580d ea428b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></div>
+            </div>
+            <div class="slide-footer">
+                <span>DISCIPLINE EXPÉRIMENTALE ET COUPE-CIRCUITS KS-01 À KS-05</span>
+                <span>09 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 10: STRESS-TEST ET 4 OBJECTIONS MAJEURES
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="10">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">10 · Stress-test multi-méthodes: 4 objections majeures</span>
+            <h2 class="slide-title reveal reveal-d1">Lever quatre <em>points de rupture</em> avant le lancement en production</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">6c81 1d6905ab c3a556a01 9cdc2995b b408ef83b0 de8e3 f20d90 3cd9051fd45 1fc 4d545 5e2da aaab3 0f9 99004 76 4233230 b2340e 6d2b62a4a2 83 41abf2c9255fe3 b0f8f0b32</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-2 reveal reveal-d3">
+                <div class="card highlight">
+                    <span class="card-index">OBJECTION #1 // CAPACITÉ SOLO (130-141 J/AN) ET ROI</span>
+                    <h3>Un profil à 50-65 kEUR face à 5 ERP et 17 cabinets</h3>
+                    </span>
+                    <p  class="redacted-p"><span class="redacted-hash">04 3c5 3e 64117 5c 5 22 a97ef f5 0fe87 db3 15437 25398 e00ce 94415e5 df202d 7a 5 f8c9b 0 af6ed 3 251 9a 0ff8 8 c 8e13 65e798a <code>06af4</code> 61 0679 fbd3 ca637 873 3ffc03eb3 ae676b 7e5b4da <code>828d63d15e580</code> 7f 12a57 ec 2ab85d2 15a9f6fa4ad0</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">8901b7 273f93 bd</span></span><span class="pill"><span class="redacted-hash">eb04e71 fc74a 928</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">OBJECTION #2 // FULLL, VISMA/LYA ET PRIVATELINK</span>
+                    <h3>Éviter la friction politique et l'impasse du Plan B</h3>
+                    </span>
+                    <p  class="redacted-p"><span class="redacted-hash">b424656 689c4f 918e29 a1a76f 8c042 dc3 e55303990c0 1368b7 f4 <code>425a20d471b1</code> 4eeb418 99d 787a394 21c77c1 f9565e7bc d5db1aca00835 d5 703a328 d05 245 2b 992fa6 dfb a14b370 470 30977c a086 be1a6c f6 87e8 ba10 9 1dd61e3b3 22 d161e0e 6b c260</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">b4fe3fa21 14 f6138</span></span><span class="pill emerald"><span class="redacted-hash">2ced73a 6f 29b 40d909</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">OBJECTION #3 // FAILLE 99,5% NER ET ATTAQUES À N=3</span>
+                    <h3>Corriger l'écart entre PII résiduelle et tolérance zéro</h3>
+                    </span>
+                    <p  class="redacted-p"><span class="redacted-hash">7d f83bf3 fef 3 023c9 2edd79 e 5 6 e1 ee7761 84e30e 640 739f 4fe53269a 42 118 9b1f2d 88 aa01441f 477b152 ea28a0ad690 77311346 <code>32a6225aa8e6</code> b92a1e 63ee0a fa9d 2fb74993fc 8a0e82a7912 306 dd61a 42b 641 2d1ed 4 d2 c 9 d 74 4 f 0 059 b6 0821 a03dbe78</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">270f644f494c ca2df</span></span><span class="pill terracotta"><span class="redacted-hash">198d07 8f745 f c9 c</span></span></div>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">OBJECTION #4 // CLIENT MCP, LATENCE 60S ET BIAIS 791/401</span>
+                    <h3>Assurer &lt; 3s data et exactitude comptable réelle</h3>
+                    </span>
+                    <p  class="redacted-p"><span class="redacted-hash">ce5c 056f46 7d2 67b fa e4a 8199d06 e001991 9bf7389d a81f85cd5 7 b4c 06d63 <code>a5eb1f</code>d 763b2b4 8b7e 25a 3790d1 b9b61cb3091d c7db2af c130e9 26bed 685 b2 0b3 05d4 598a7 c82 bc05a7 0 1788ae <code>e3ec38c9312ac</code>a 5b2c7facf9 794 7d7c1 27 d9da0b e73 16e 4d7d</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">8a72c2 a a31 db</span></span><span class="pill"><span class="redacted-hash">6 f2d6cc 5d237eb0c</span></span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>ATELIERS BMAD ADVANCED ELICITATION (24, 9, 59, 21, 22)</span>
+                <span>10 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 11: GOUVERNANCE ET MATRICE RACI
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="11">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">11 · Gouvernance et matrice RACI opérationnelle</span>
+            <h2 class="slide-title reveal reveal-d1">Un seul <em>décideur (A)</em> par domaine entre les quatre collèges</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">cc 95ce58c330cf 058 38 5371da41 2c36752ac 4733 cbd 5 0c5 0a 233d2 8f 6665 4dd575 0d3c1 85 0aa f4c8 90d577 b087a7988d 89878c56d 8a 43b1 ca8e56 c27abe3d8e9 ab 1989 3cf53b02c f0d325f5</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <table class="matrix-table reveal reveal-d3">
+                <thead>
+                    <tr>
+                        <th>Domaine de décision</th>
+                        <th>Lead Data &amp; IA</th>
+                        <th>Métier (Direction / Comm.)</th>
+                        <th>Tech / Data (fulll / DSI)</th>
+                        <th>Juridique / DPO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Arbitrage portfolio /100 et gel fiscal</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>d</strong> d39773c1c ab981 15 aaed8fe</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald"><strong>3</strong> 30a514659 d8ea7a2 7fff1938</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>1</strong> 80e64b9e 910c53</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>2</strong> c5bdd <code>950aa785f28</code>b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Socle AWS/Snowflake, PA 0095 et flux ERP</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>7</strong> 2d727fdf3 4ec03a6 66 <code>59834</code>c</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>6</strong> 1fbb5d5 683 ef 34cf5 cf8</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill"><strong>e d 1</strong> e255e 021382 0fd d457</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>9</strong> 8f1774ae cf d0 c65e18892225e9</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Couche Git, drop-at-edge, miroir et MCP</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald"><strong>b 7 a</strong> 0879f 513b66 77 8fe7 b10</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>2</strong> d93726e6 a660a ffc2b7ffc a50df7b009</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>0</strong> 52a65 06 9a2f2b089e 57f</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>4</strong> febdb3f fc 3813 d35b 01c</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Conformité RGPD, secret N&ge;5 et NIS2</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>f</strong> 6ff78097 df01e <code>38efb00e2</code>9 6104f4c1a3</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>3</strong> ba3bb07d12 ef4f99a 2451ccca9</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>f</strong> 22d6 3cf0b 98 96129b74cedd</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill terracotta"><strong>3</strong> 95e 1cc5f7 b1da 35 13a2bf1</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Adoption conseil, Push J-2 et FinOps</strong></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>f</strong> 89b7d86822d9 2d8d7b <code>adf2c</code>9 <code>e021a</code>a</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><span class="pill emerald"><strong>4</strong> c5a2561bb3 f904b47 0c7bf3 cd2</span></span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>2</strong> c6e8b9c26448 95a05 ecc1</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                        <td class="td-redacted"><div class="redacted-cell"><span class="redacted-hash"><strong>7</strong> d6b2c0 e4fbc4f 417714f891</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-footer">
+                <span>MATRICE RACI (07_EPICS_ROADMAP.MD §5): R RÉALISE, A TRANCHE, C CONSULTE, I INFORME</span>
+                <span>11 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 12: FEUILLE DE ROUTE 12 MOIS (T1 À T4)
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="12">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">12 · Feuille de route directeur sur 12 mois</span>
+            <h2 class="slide-title reveal reveal-d1">Quatre trimestres cadencés par des <em>portes de passage</em> vérifiables</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">0a7efd a022b45d0 8d4be d9 6d3d5 5dc205d8b67 949 d01 27593f8af 33d9cc0 77 daa678e 69d0154 b8a1d4ee 2 0c16 9f 600623687fe c31fbdb4ac2 43 9d3638 dc724f4f</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-4 reveal reveal-d3">
+                <div class="card">
+                    <span class="card-index">T1 // FONDATIONS (FÉV. À MAI 2027)</span>
+                    <h3>Assainir en coulisse fiscale</h3>
+                    </span>
+                    <h4 class="card-sub">Chantiers (35-45j + 15-20 j/h)</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">fc7ed 139f 482f4aecc5 8f 48d4080bc5b 59f ba63981a <code>9b6fa</code> 49 782 bb3a0 <code>df5fcb6e93aa</code> 8b3 4ec3bc cafda2 953 6a dcef 39 f 03b1 cc078 d 4c7 06551a5 f962 bae 07 55fb</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Gate SM-02</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">98 045 74ce 9c2e 27e78f8 6 6745 1cabf 468c 78365 6fbb e3 a50 fde82972</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">1697 8</span></span></div>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">T2 // QUICK-WINS (JUIN À AOÛT 2027)</span>
+                    <h3>Ouvrir le Copilote bilan</h3>
+                    </span>
+                    <h4 class="card-sub">Chantiers (32-36j)</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">eece3b 27a56 2d4 9f 628 5f4c 69ad86a e61 3 9fb47e 8<code>ff3421dce0</code>28 0147c07 f6e cf 65ff9 665cd7 e60684ce8f 4f54c6a 3e67 210 39c b6c7d015605a a564 f8d 4b f9d9</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Gate SM-03</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">e 5 65 87f550bb 131bfa d8a18f444959c 6e 7ad 7bf146f 717a 7604d1 84bd a bb0</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">f324 b</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">T3 // PILOTE AVANCÉ (SEPT. À NOV. 2027)</span>
+                    <h3>Activer le radar PA et ROI</h3>
+                    </span>
+                    <h4 class="card-sub">Chantiers (32-36j)</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">1f18 f8b 483f531f 6ca037526 fd a418 fd 5ee ecc5ed69bfb a8 <code>59582</code> bfb c8a1a2f f73 8728054 6c574834 aaaf 4b43 4c3b8 f14b 409 19 38bdf e97ef836 77ef293</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Gate T3</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">dc4c 26f61cb0 5 718 10 654 c1061c 72 89 489 569 2 f89 14197c0938 1 <code>0d1990</code>f</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">f64e 3</span></span></div>
+                </div>
+                <div class="card highlight">
+                    <span class="card-index">T4 // SCALE-UP (DÉC. 2027 À FÉV. 2028)</span>
+                    <h3>Généraliser et geler avant 2028</h3>
+                    </span>
+                    <h4 class="card-sub">Chantiers (30-34j)</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">42638 7 1fb9c3edcbbf1 94 9a7 0130 eb7e3 f4 042fed9 5dd6727 49ca1c <code>7f21d</code>5 cc30f 05f7 15f 02 dff5 d8c420a9 15a 0832a53bba cb6451a55f dc 189e4be 0e 8b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Gate T4</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">e2 8a5d6f7f <code>37650e</code> d8 612 96800220c47 06 4df7 9186db1ef1 e5 d e105</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill terracotta"><span class="redacted-hash">b441 c</span></span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>TRAJECTOIRE T1 À T4 ET PORTES DE MATURITÉ (07_EPICS_ROADMAP.MD)</span>
+                <span>12 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 13: PLAYBOOK DE CONTINGENCE (3 PIVOTS 24-48H)
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="13">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">13 · Gestion des risques: 3 pivots en 24 à 48h</span>
+            <h2 class="slide-title reveal reveal-d1">Trois plans de repli préparés pour éviter <em>tout blocage</em></h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">fb6e46 281e92 af7572c2 44a6cacc5 0c 29986e79429 0eacdd6 1cbb b7fbd 5d463c13 00 48d19edec59a2 7c 4da4f 0ab94da 8c1de37d4b3873 7d5b 0c863384843fa c498131</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-3 reveal reveal-d3">
+                <div class="card highlight">
+                    <span class="card-index">PIVOT #1 // AUTONOMIE CLOUD ET CLIENT MCP</span>
+                    <h3>Si fulll diffère les droits ou EMA bloque</h3>
+                    </span>
+                    <h4 class="card-sub">Déclencheur objectif</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">b57b5d da66ac1 191cfd92 2 0cc 4d26c25 30b2b5d 13a768d88 0 7c85f 40 7fa933e 54e 323 9614f868b10 d9b3</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Plan B activable en 48h</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">f36ea430c 6db 85aaf9 04d 853b486 bb10 4<code>8802895a7</code>cb 2df6d5 33 71f30ec 9 4b7a9b 02dd9700858771ac0b 9de 5909a90 fa9 5afec6 4c 2dd4 d42 23306e c7a6 a388bc51 6 2 e a12 334eb3e82d</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">8ea6 d965cfcd6a 72a47a01d63</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">PIVOT #2 // RECENTRAGE T1, RGPD ET ADOPTION</span>
+                    <h3>Si multi-ERP dérive ou lettres bloquées</h3>
+                    </span>
+                    <h4 class="card-sub">Déclencheur objectif</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">5 85b 72 55c9f2b5 05d61e53 3665 e560f4 da c daf b<code>dff08</code>a7 6aa2f196 <code>14c1df</code> a2621fa 03 4759b 0fb326 5 344 f 4 bbba 9<code>f8eeb</code>42</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Plan B activable en 24-48h</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">e2be6 fd e17 1 6e9 d 4839e a 19e 76 ae 6a 87d8 d57be24 f1a 41dd 21 6c232ff15 1d 02cec426 89fc6 5a0ae513 2d cab1 8b504 7828 9f8 978d8 db3 155c9642e2c3</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">eec99c361 f0bd3 9b0 39</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">PIVOT #3 // RETARD E-FACTURATION PME</span>
+                    <h3>Si l'émission PME ou le lettrage retarde</h3>
+                    </span>
+                    <h4 class="card-sub">Déclencheur objectif</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">a2b41e f4c6bda1 d 2d8d 881372cfbe 7426330e 0 cdb860 c5342 1c0e4 70cd 9<code>a63f3</code>f5 82 5d18 2b3d4064 44d 8 5d6 b2c 3759a 7fdccfd1207676</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <h4 class="card-sub">Plan B activable en 24h</h4>
+                    <p  class="redacted-p"><span class="redacted-hash">1c39f6 a52 c3 df7e addc 4cdca71fa 62c3966bba39 e06f13 235107 789f4 c4923 c 67639913 3ba 7ea8 01b9ee8 92f 8f7 a8c 0 3eb ef 05ab929af0 5a 5dde1f5196b9c00</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill terracotta"><span class="redacted-hash">191c bb6e2378 7 42</span></span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>CONTINGENCE ET COUPE-CIRCUITS (06_STRESS_TEST.MD BLOC 2)</span>
+                <span>13 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 14: LES 4 ACCÉLÉRATEURS D'EXÉCUTION TERRAIN
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="14">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">14 · Accélérateurs d'exécution terrain</span>
+            <h2 class="slide-title reveal reveal-d1">Quatre décisions d'ingénierie contre <em>l'enlisement de projet</em></h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">dfc ec86b155cc 7d0bae76c9 5a37ce37aba7 ceb8 9a493 e9 eabb7d7 5a 32d28 3 e1 5c33 5cc39 e6bbee41cc93 1cbd f763e 7c dd82c167e8 11 1d0b1b4 7d c805dd8ab</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-4 reveal reveal-d3">
+                <div class="card highlight">
+                    <span class="card-index">ACCÉLÉRATEUR #1 // DROP-AT-EDGE</span>
+                    <h3>Supprimer les libellés au lieu de les deviner</h3>
+                    <p class="redacted-p"><span class="redacted-hash">bd878241c6 52c f71c7b8 f3d d1 7e0e485 3ccfc6 f64a6889a b9 f0b100b 334ff7c 57eb 9f293a7 442c13e0f65b <code>e278142ea47</code>d <code>1b81f94f12</code> b3 <code>8e3009e1</code> 5c6b0 21e5475480 2003a27 5 d 8a ce7c79 a4f4baca6c7e a5 7560ad 8d 064f9753 e6 5f8e</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">41b5d 09db3 db49f3bb26</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">ACCÉLÉRATEUR #2 // BOUCLIER FR-14 DÈS MARS</span>
+                    <h3>Filtrer à l'entrée avant d'ouvrir le tuyau</h3>
+                    <p class="redacted-p"><span class="redacted-hash">1324658 c7 3b780269c1 609c971a17b f418e1c7e c766 eec e6 81be2c cba ac 088cb c70ae 7 22601 a3 e6 71bec04 5dd2f 0b 5c303b7b0 970cefa 8d c00a86b4 b6 7bb83 0af9d c7 ee74 82 8 938df448 4a8541 a63d2 75f211</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">aa13a7c 13 2 091</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">ACCÉLÉRATEUR #3 // MIROIR CHAUD ET PORTAIL UE</span>
+                    <h3>Contourner les réveils Snowflake et licences</h3>
+                    <p class="redacted-p"><span class="redacted-hash">9d857572d 8abe580a7 0c 2e43c 34 db2ead b9 ade a12e48 f2 931b35 af7ee <code>c59548746</code> 71 aa2 853e 0d08a9 14 a63a c0f 7de647 ab0790943331 aefc4e7 7b9999075 26c 6 48c 863d661 e3 136c0ec5 289f0eb c706 3ef 2efd689b83f63</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">712 7 528 87</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">ACCÉLÉRATEUR #4 // GABARITS ART. 151</span>
+                    <h3>Industrialiser l'avenant dès la sortie IA</h3>
+                    <p class="redacted-p"><span class="redacted-hash">0a593d438c6 cfea2 77295a ca96ccd 0f4 05e0b d398 ecf75cc06166041 9fa711f1 668 f49007be 8693540f5 234e b73 981eeb <code>3da73d400dec5</code> cb 7752c104 81 07f62f 6cead7e2c0601 972d <code>78e4b4528</code> 6b11789 e3ccb547a9cf 4 13d7b d02 1ddb2</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill terracotta"><span class="redacted-hash">9b161a607b aadb6aacb</span></span></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>LEVIERS D'EXÉCUTION À EFFECTIF CONSTANT (06_STRESS_TEST.MD BLOC 3)</span>
+                <span>14 / 15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 15: SYNTHÈSE ET ALIGNEMENT PROFIL (CAROLINE HEYMES)
+         =================================================== -->
+    <section class="slide slide-locked-public" data-slide="15">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-gold"></div>
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">15 · Synthèse et alignement profil (Caroline Heymes)</span>
+            <h2 class="slide-title reveal reveal-d1">Quinze ans côté métier, <em>ingénierie Python/MLOps</em> et gouvernance</h2>
+            <p class="slide-subtitle reveal reveal-d2 redacted-p"><span class="redacted-hash">da ad 059b9b89 82f 16b 6b0d17a95ddba6 d6c938a 7e fb4d029 4b e302ca10 f3df 2b39a4 ca b212a5 26dcf9 9e8 74c9b樹fad586cecae0bacf 2ca d1bf93c85 d9 071cf707 8c3 f2ddfe 21a7c5d4e5bd 5c 2ac dfd41ccf 1e45150013b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+            <div class="grid-3 reveal reveal-d3">
+                <div class="card highlight">
+                    <span class="card-index">01 // EXTRACTION MULTI-SOURCES ET QUALITÉ DATA</span>
+                    <h3>Dompter l'hétérogénéité en production</h3>
+                    <p class="redacted-p"><span class="redacted-hash">11fe7e1240 8bde405d c9f 3c0 22e0 5f73df918 5 878b5a 63a69a49 18d10f6a55 36 1f049a d ab0e e37b4 f11d2 db57 85be4186d08a 9bf7c6e f59351ea4cb b2b0cb805 1b4cd8 1e5b7134864 f 2dc 4ac55ada 885 1d21840 18 b57d672 6fcea0557587 b1a136128cc8c 6db4e08d9 bd7e0d c992 eaf 7532e91a772 c3134c559 ef 2a a486f e5d22e</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill emerald"><span class="redacted-hash">57c102 7 f48 0 fe5 1716</span></span><span class="pill"><span class="redacted-hash">a5c32bfd2 1 e4e28b</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">02 // ARCHITECTURE MCP, MLOPS ET IA SOUVERAINE</span>
+                    <h3>Livrer un actif gouverné et testable</h3>
+                    <p class="redacted-p"><span class="redacted-hash">d8742a0f 922e5cf6 555 6cd7177c9 85b4604dbe 29e8c58c8 64e9bf7 74c70a8118d8 de 32aae673 5a 39ea56 bb4e91acedc 9fe07c08 83 03b7d84140b 2aa6a8948ef9 26 505e767 66d381e50a 467b98a7fe86 d5 10ca8 5a8c449 97 3df 37eb813711e65 f8b9a4f148f1 563537 76f8dbc ee5885 699b4 786783 ed3 b2 fc0d304 d16 <code>dff0d6208c</code> 32 ebab10b 34b</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill"><span class="redacted-hash">6417a97 4 f690e8 c 8e755</span></span><span class="pill emerald"><span class="redacted-hash">45bacd7d8ae6a660ea 527</span></span></div>
+                </div>
+                <div class="card">
+                    <span class="card-index">03 // TRADUCTION MÉTIER ET GOUVERN
+ANCE DMBOK</span>
+                    <h3>Dialoguer avec les associés sans équipe</h3>
+                    <p class="redacted-p"><span class="redacted-hash">30d88 d260c0 26 40201e1e575 115c718dda 3d37ede901e2a dbe 8ccdb3 93b1 683 87ec2bf 786c e6dc43097ad 27efa05ced 77c70380 d46 0166357acf1 dafa315534e61d3467a2d 985be8c 2d 88cffbb 22b6 e058b d5 ca8d65508 0b f1be7da079db99 32 d9b9a5d 21 841a09b2</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></p>
+                    <div class="tag-row"><span class="pill terracotta"><span class="redacted-hash">269 e6391 0 dec9 c cf70c</span></span><span class="pill"><span class="redacted-hash">1d00e7f20 53 2c6c 9f 2613</span></span></div>
+                </div>
+            </div>
+            <div class="banner-note reveal reveal-d3 redacted-banner"><span class="redacted-hash"><strong>f0d3f1d 3d4d9f0422e7f</strong> 6d4e4 09 68495 e69fabb 1 71d7 6c3d d92360cc3aed 3f0ae 865fd12216ca 0 8 7 54b352 8017a a c7c 2 222e247 7 353 632a 87fc 0 4b 9ce 6 eb 73eb df11 44401a5 7 5a7fd6af 5ec585 6<code>97488096b03b6e83800e8d143</code>5 <code>d9441629d5429e7e410e0</code>0 <code>0cb0f551e04e924f924583f7ae0a759</code>b6</span><span class="redacted-lock" title="Contenu verrouillé (version publique)"><svg aria-hidden="true"><use href="#ico-lock"></use></svg><span>Verrouillé</span></span></div>
+            <div class="slide-footer">
+                <span>IMPULSE DATA x CAROLINE HEYMES | MERCI DE VOTRE ATTENTION</span>
+                <span>15 / 15</span>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+
+<script>
+/**
+ * Presentation Controller (ECC frontend-slides standard)
+ * Handles keyboard, wheel, touch navigation, progress indicator, IntersectionObserver,
+ * live theme switching, teaser unlock, and architecture diagram lightbox.
+ */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.navDotsContainer = document.getElementById('navDots');
+        this.progressBar = document.getElementById('progressBar');
+        this.themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
+        this.teaserToggleBtn = document.getElementById('teaserToggleBtn');
+        this.lightbox = document.getElementById('archLightbox');
+        this.lightboxClose = document.getElementById('archLightboxClose');
+        this.archZoomTrigger = document.getElementById('archZoomTrigger');
+        this.archDiagramImg = document.getElementById('archDiagramImg');
+        this.archFallbackBox = document.getElementById('archFallbackBox');
+        this.themes = ['swiss', 'luxury', 'bold'];
+        this.currentIndex = 0;
+        this.isWheelLocked = false;
+        this.touchStartY = 0;
+
+        this.initDots();
+        this.initObserver();
+        this.initKeyboard();
+        this.initWheel();
+        this.initTouch();
+        this.initThemes();
+        /* mode entretien: teasers neutralises */
+        /* public-locked: lightbox disabled */
+        this.updateUI(0);
+    }
+
+    initTeasers() {
+        const teasers = document.querySelectorAll('.');
+        if (this.teaserToggleBtn && teasers.length === 0) {
+            this.teaserToggleBtn.style.display = 'none';
+        }
+        teasers.forEach((el) => {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                el.classList.toggle('is-unlocked');
+            });
+        });
+        if (this.teaserToggleBtn) {
+            this.teaserToggleBtn.addEventListener('click', () => {
+                this.toggleAllTeasers();
+            });
+        }
+    }
+
+    toggleAllTeasers() {
+        const unlocked = document.body.classList.toggle('');
+        if (this.teaserToggleBtn) {
+            this.teaserToggleBtn.classList.toggle('is-on', unlocked);
+            this.teaserToggleBtn.textContent = unlocked ? '[U] Masquer' : '[U] Mode séance';
+        }
+    }
+
+    initLightbox() {
+        if (this.archDiagramImg && this.archFallbackBox) {
+            this.archDiagramImg.addEventListener('error', () => {
+                this.archDiagramImg.style.display = 'none';
+                this.archFallbackBox.classList.add('is-active');
+            });
+            this.archDiagramImg.addEventListener('load', () => {
+                this.archDiagramImg.style.display = 'block';
+                this.archFallbackBox.classList.remove('is-active');
+            });
+            if (this.archDiagramImg.complete && this.archDiagramImg.naturalWidth === 0) {
+                this.archDiagramImg.style.display = 'none';
+                this.archFallbackBox.classList.add('is-active');
+            }
+        }
+        const openLightbox = () => {
+            if (!this.lightbox) return;
+            this.lightbox.style.display = 'flex';
+        };
+        const closeLightbox = () => {
+            if (!this.lightbox) return;
+            this.lightbox.style.display = 'none';
+        };
+        if (this.archZoomTrigger) {
+            this.archZoomTrigger.addEventListener('click', openLightbox);
+            this.archZoomTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox();
+                }
+            });
+        }
+        if (this.lightbox) {
+            this.lightbox.addEventListener('click', closeLightbox);
+        }
+        if (this.lightboxClose) {
+            this.lightboxClose.addEventListener('click', closeLightbox);
+        }
+    }
+
+    initDots() {
+        this.slides.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-dot';
+            btn.setAttribute('aria-label', `Aller à la slide ${idx + 1}`);
+            btn.addEventListener('click', () => this.goToSlide(idx));
+            this.navDotsContainer.appendChild(btn);
+        });
+        this.dots = Array.from(this.navDotsContainer.querySelectorAll('.nav-dot'));
+    }
+
+    initObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    const idx = this.slides.indexOf(entry.target);
+                    if (idx !== -1) {
+                        this.currentIndex = idx;
+                        this.updateUI(idx);
+                    }
+                }
+            });
+        }, { threshold: 0.55 });
+
+        this.slides.forEach((slide) => observer.observe(slide));
+    }
+
+    goToSlide(idx) {
+        const bounded = Math.max(0, Math.min(this.slides.length - 1, idx));
+        this.currentIndex = bounded;
+        this.slides[bounded].scrollIntoView({ behavior: 'smooth' });
+        this.updateUI(bounded);
+    }
+
+    updateUI(idx) {
+        this.dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+        const pct = ((idx + 1) / this.slides.length) * 100;
+        this.progressBar.style.width = `${pct}%`;
+    }
+
+    isLightboxOpen() {
+        return Boolean(this.lightbox && this.lightbox.style.display === 'flex');
+    }
+
+    initKeyboard() {
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.isLightboxOpen()) {
+                this.lightbox.style.display = 'none';
+                return;
+            }
+            if (this.isLightboxOpen()) return;
+
+            if (['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault();
+                this.goToSlide(this.currentIndex + 1);
+            } else if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key)) {
+                e.preventDefault();
+                this.goToSlide(this.currentIndex - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                this.goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                this.goToSlide(this.slides.length - 1);
+            } else if (e.key.toLowerCase() === 't') {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'swiss';
+                const nextTheme = this.themes[(this.themes.indexOf(currentTheme) + 1) % this.themes.length];
+                this.setTheme(nextTheme);
+            } 
+        });
+    }
+
+    initWheel() {
+        window.addEventListener('wheel', (e) => {
+            if (this.isLightboxOpen() || this.isWheelLocked || Math.abs(e.deltaY) < 24) return;
+            this.isWheelLocked = true;
+            if (e.deltaY > 0) {
+                this.goToSlide(this.currentIndex + 1);
+            } else {
+                this.goToSlide(this.currentIndex - 1);
+            }
+            setTimeout(() => { this.isWheelLocked = false; }, 650);
+        }, { passive: true });
+    }
+
+    initTouch() {
+        window.addEventListener('touchstart', (e) => {
+            this.touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            if (this.isLightboxOpen()) return;
+            const deltaY = this.touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(deltaY) > 45) {
+                this.goToSlide(this.currentIndex + (deltaY > 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    initThemes() {
+        this.themeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                this.setTheme(btn.getAttribute('data-set-theme'));
+            });
+        });
+    }
+
+    setTheme(themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        this.themeBtns.forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-set-theme') === themeName);
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    new SlidePresentation();
+});
+</script>
+</body>
+</html>
