@@ -679,6 +679,132 @@ code {
     line-height: 1.3;
 }
 
+/* Gantt Chart (12-month phased roadmap) */
+.gantt-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--card-radius);
+    padding: clamp(0.6rem, 1.1vh, 0.95rem) clamp(0.75rem, 1.2vw, 1.1rem);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.32rem, 0.65vh, 0.52rem);
+}
+.gantt-grid {
+    display: grid;
+    grid-template-columns: minmax(190px, 1.75fr) repeat(12, 1fr);
+    align-items: center;
+    gap: 0.22rem;
+}
+.gantt-head {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.1rem;
+}
+.gantt-head-label {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.gantt-month {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.1rem;
+    border-radius: 3px;
+}
+.gantt-month.fiscal {
+    background: var(--pill-terracotta-bg);
+    color: var(--accent-tertiary);
+}
+.gantt-row {
+    padding: clamp(0.22rem, 0.45vh, 0.36rem) 0;
+    border-bottom: 1px dashed var(--border-subtle);
+}
+.gantt-row:last-child {
+    border-bottom: none;
+}
+.gantt-task {
+    font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-right: 0.5rem;
+    line-height: 1.25;
+}
+.gantt-task span {
+    display: block;
+    font-size: clamp(0.58rem, 0.7vw, 0.68rem);
+    font-weight: 400;
+    color: var(--text-muted);
+}
+.gantt-track {
+    grid-column: 2 / span 12;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.22rem;
+    position: relative;
+    min-height: clamp(1.25rem, 2.3vh, 1.65rem);
+    align-items: center;
+}
+.gantt-bar {
+    height: clamp(1.1rem, 2.05vh, 1.48rem);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: clamp(0.56rem, 0.68vw, 0.66rem);
+    font-weight: 600;
+    color: #FFFFFF;
+    padding: 0 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.gantt-bar.gold { background: var(--accent-primary); }
+.gantt-bar.emerald { background: var(--accent-secondary); }
+.gantt-bar.terracotta { background: var(--accent-tertiary); }
+.gantt-bar.run {
+    background: var(--pill-bg);
+    color: var(--accent-primary);
+    border: 1px dashed var(--accent-primary);
+}
+.gantt-bar.run-emerald {
+    background: var(--pill-emerald-bg);
+    color: var(--accent-secondary);
+    border: 1px dashed var(--accent-secondary);
+}
+.gantt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    align-items: center;
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    padding-top: 0.25rem;
+}
+.gantt-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.gantt-swatch {
+    width: 12px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+@media (max-height: 860px) {
+    .gantt-wrap { padding: 0.45rem 0.7rem; gap: 0.22rem; }
+    .gantt-row { padding: 0.16rem 0; }
+    .gantt-bar { height: 1.08rem; font-size: 0.56rem; }
+}
+
 /* Reveal Animations */
 .reveal {
     opacity: 0;
@@ -917,7 +1043,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>IMPULSE DATA // ENTRETIEN FINAL DU 15 DÉCEMBRE 2026</span>
-                <span>01 / 15</span>
+                <span>01 / 16</span>
             </div>
         </div>
     </section>
@@ -970,7 +1096,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>ANALYSE SECTORIELLE ET ÉLÉMENTS DES ENTRETIENS DES 25 ET 30 NOVEMBRE 2026</span>
-                <span>02 / 15</span>
+                <span>02 / 16</span>
             </div>
         </div>
     </section>
@@ -1015,7 +1141,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>GOUVERNANCE CONSORTIUM ET RELATION PARTENAIRE (ENTRETIEN DU 30 NOV. 2026)</span>
-                <span>03 / 15</span>
+                <span>03 / 16</span>
             </div>
         </div>
     </section>
@@ -1059,7 +1185,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>PÉRIMÈTRE OPÉRATIONNEL VALIDÉ LORS DE L'ENTRETIEN DU 30 NOVEMBRE 2026</span>
-                <span>04 / 15</span>
+                <span>04 / 16</span>
             </div>
         </div>
     </section>
@@ -1109,7 +1235,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>PORTEFEUILLE RECALIBRÉ SUR LES 5 PRIORITÉS DE LA DIRECTION (JANV.-DÉC. 2027)</span>
-                <span>05 / 15</span>
+                <span>05 / 16</span>
             </div>
         </div>
     </section>
@@ -1172,7 +1298,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>MÉTHODE D'ARBITRAGE CAPACITAIRE EN MODE SOLO</span>
-                <span>06 / 15</span>
+                <span>06 / 16</span>
             </div>
         </div>
     </section>
@@ -1238,7 +1364,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>ARCHITECTURE DÉCOUPLÉE: COOPÉRATION FULLL ET SOUVERAINETÉ IMPULSE DATA</span>
-                <span>07 / 15</span>
+                <span>07 / 16</span>
             </div>
         </div>
     </section>
@@ -1313,7 +1439,7 @@ code {
             </table>
             <div class="slide-footer">
                 <span>INVARIANTS TECHNIQUES ALIGNÉS SUR LES ENJEUX DU COMEX</span>
-                <span>08 / 15</span>
+                <span>08 / 16</span>
             </div>
         </div>
     </section>
@@ -1374,7 +1500,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>DISCIPLINE PRODUIT ET MÉTRIQUES DE PILOTAGE COMEX</span>
-                <span>09 / 15</span>
+                <span>09 / 16</span>
             </div>
         </div>
     </section>
@@ -1421,7 +1547,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>LUCIDITÉ OPÉRATIONNELLE ET PRÉVENTION DES RISQUES</span>
-                <span>10 / 15</span>
+                <span>10 / 16</span>
             </div>
         </div>
     </section>
@@ -1490,7 +1616,7 @@ code {
             </table>
             <div class="slide-footer">
                 <span>MATRICE RACI OPÉRATIONNELLE: R RÉALISE, A TRANCHE, C CONSULTE, I INFORME</span>
-                <span>11 / 15</span>
+                <span>11 / 16</span>
             </div>
         </div>
     </section>
@@ -1549,13 +1675,13 @@ code {
             </div>
             <div class="slide-footer">
                 <span>TRAJECTOIRE RÉALISTE À EFFECTIF UNIQUE (JANVIER À DÉCEMBRE 2027)</span>
-                <span>12 / 15</span>
+                <span>12 / 16</span>
             </div>
         </div>
     </section>
 
     <!-- ===================================================
-         SLIDE 13: PLAYBOOK DE CONTINGENCE (3 PIVOTS)
+         SLIDE 13: DIAGRAMME DE GANTT SUR 12 MOIS (2027)
          =================================================== -->
     <section class="slide" data-slide="13">
         <div class="bg-layer" aria-hidden="true">
@@ -1563,7 +1689,110 @@ code {
             <div class="bg-grid"></div>
         </div>
         <div class="slide-content">
-            <span class="eyebrow reveal">13 · Gestion des aléas: 3 plans de repli préparés</span>
+            <span class="eyebrow reveal">13 · Diagramme de Gantt sur 12 mois (janvier à décembre 2027)</span>
+            <h2 class="slide-title reveal reveal-d1">Phasage mensuel des <em>interventions</em> sans surcharge fiscale</h2>
+            <p class="slide-subtitle reveal reveal-d2">
+                Les chantiers techniques tournent en coulisse pendant la période fiscale (février à mai). Les déploiements terrain auprès des cabinets démarrent dès juin, puis montent en puissance pour septembre et la préparation 2028.
+            </p>
+            <div class="gantt-wrap reveal reveal-d3">
+                <div class="gantt-grid gantt-head">
+                    <div class="gantt-head-label">Chantier / Flux d'intervention</div>
+                    <div class="gantt-month">Jan</div>
+                    <div class="gantt-month fiscal" title="Période fiscale">Fév</div>
+                    <div class="gantt-month fiscal" title="Période fiscale">Mar</div>
+                    <div class="gantt-month fiscal" title="Période fiscale">Avr</div>
+                    <div class="gantt-month fiscal" title="Période fiscale">Mai</div>
+                    <div class="gantt-month">Juin</div>
+                    <div class="gantt-month">Juil</div>
+                    <div class="gantt-month">Août</div>
+                    <div class="gantt-month">Sept</div>
+                    <div class="gantt-month">Oct</div>
+                    <div class="gantt-month">Nov</div>
+                    <div class="gantt-month">Déc</div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">1. Audit qualité et logs fulll<span>Visite Aix, API, scripts Git</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar gold" style="grid-column: 1 / span 3;">Audit &amp; scripts</div>
+                        <div class="gantt-bar run" style="grid-column: 4 / span 9;">Contrôle mensuel automatisé</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">2. Ruptures PCG 2025 &amp; NAF 2025<span>Continuité EBE et secteurs 5 ans</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar terracotta" style="grid-column: 1 / span 4;">Contrôle &amp; tables passage</div>
+                        <div class="gantt-bar run" style="grid-column: 5 / span 2;">Recette</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">3. Open Data et vertical pharmacies<span>INSEE, Banque de France, API</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar emerald" style="grid-column: 3 / span 4;">Cadrage &amp; intégration</div>
+                        <div class="gantt-bar run-emerald" style="grid-column: 7 / span 6;">Mise à jour continue</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">4. 1er agent prédictif propriétaire<span>Atterrissage 3-6 mois, 0 calcul LLM</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar gold" style="grid-column: 4 / span 2;">Build</div>
+                        <div class="gantt-bar emerald" style="grid-column: 6 / span 2;">Pilote terrain</div>
+                        <div class="gantt-bar run-emerald" style="grid-column: 8 / span 5;">Déploiement &amp; suivi</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">5. 5 commissions et filtrage N1/N2<span>Fiches STE 100, vidéos 3-5 min</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar run" style="grid-column: 1 / span 5;">Commissions (coulisse)</div>
+                        <div class="gantt-bar gold" style="grid-column: 6 / span 5;">Kits petits cabinets 2027</div>
+                        <div class="gantt-bar run" style="grid-column: 11 / span 2;">Passation CSM</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">6. Facture électronique et ratios RSE<span>Flux PA 0095 réception, ligne achat</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar gold" style="grid-column: 7 / span 3;">Spécif. &amp; purge PII</div>
+                        <div class="gantt-bar emerald" style="grid-column: 10 / span 3;">Benchmarks achats &amp; RSE</div>
+                    </div>
+                </div>
+
+                <div class="gantt-grid gantt-row">
+                    <div class="gantt-task">7. Cockpit Comex et dossier AO 2028<span>FinOps, réversibilité Data Act</span></div>
+                    <div class="gantt-track">
+                        <div class="gantt-bar terracotta" style="grid-column: 10 / span 3;">Bilan Comex &amp; cahier AO 2028</div>
+                    </div>
+                </div>
+
+                <div class="gantt-legend">
+                    <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--pill-terracotta-bg); border: 1px solid var(--accent-tertiary);"></span>Période fiscale (fév.-mai): 0 sollicitation comptable</span>
+                    <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--accent-primary);"></span>Build / livraison</span>
+                    <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--accent-secondary);"></span>Pilote / mise en production</span>
+                    <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--accent-tertiary);"></span>Jalons critiques (PCG/NAF, AO 2028)</span>
+                    <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--pill-bg); border: 1px dashed var(--accent-primary);"></span>Run continu</span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>PLANNING DE GANTT 2027: CAPACITÉ SOLO 130-140 JOURS NETS DE BUILD</span>
+                <span>13 / 16</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SLIDE 14: PLAYBOOK DE CONTINGENCE (3 PIVOTS)
+         =================================================== -->
+    <section class="slide" data-slide="14">
+        <div class="bg-layer" aria-hidden="true">
+            <div class="bg-orb orb-emerald"></div>
+            <div class="bg-grid"></div>
+        </div>
+        <div class="slide-content">
+            <span class="eyebrow reveal">14 · Gestion des aléas: 3 plans de repli préparés</span>
             <h2 class="slide-title reveal reveal-d1">Trois pivots rapides pour éviter <em>tout blocage</em> opérationnel</h2>
             <p class="slide-subtitle reveal reveal-d2">
                 Face aux incertitudes d'un écosystème multi-acteurs et d'une réforme nationale, chaque chantier critique dispose d'une voie de contournement activable sans inertie.
@@ -1599,21 +1828,21 @@ code {
             </div>
             <div class="slide-footer">
                 <span>PLANS DE CONTINGENCE OPÉRATIONNELS</span>
-                <span>13 / 15</span>
+                <span>14 / 16</span>
             </div>
         </div>
     </section>
 
     <!-- ===================================================
-         SLIDE 14: LES 4 ACCÉLÉRATEURS D'EXÉCUTION TERRAIN
+         SLIDE 15: LES 4 ACCÉLÉRATEURS D'EXÉCUTION TERRAIN
          =================================================== -->
-    <section class="slide" data-slide="14">
+    <section class="slide" data-slide="15">
         <div class="bg-layer" aria-hidden="true">
             <div class="bg-orb orb-gold"></div>
             <div class="bg-grid"></div>
         </div>
         <div class="slide-content">
-            <span class="eyebrow reveal">14 · Accélérateurs d'exécution en mode solo</span>
+            <span class="eyebrow reveal">15 · Accélérateurs d'exécution en mode solo</span>
             <h2 class="slide-title reveal reveal-d1">Quatre réflexes d'ingénieur pour <em>délivrer vite et proprement</em></h2>
             <p class="slide-subtitle reveal reveal-d2">
                 Des choix pragmatiques éprouvés en production qui maximisent l'impact d'un poste unique sans créer de dette technique ni de coûts cloud inutiles.
@@ -1646,22 +1875,22 @@ code {
             </div>
             <div class="slide-footer">
                 <span>MÉTHODES DE TRAVAIL ÉPROUVÉES EN AUTONOMIE COMPLÈTE</span>
-                <span>14 / 15</span>
+                <span>15 / 16</span>
             </div>
         </div>
     </section>
 
     <!-- ===================================================
-         SLIDE 15: SYNTHÈSE ET ALIGNEMENT PROFIL (CAROLINE HEYMES)
+         SLIDE 16: SYNTHÈSE ET ALIGNEMENT PROFIL (CAROLINE HEYMES)
          =================================================== -->
-    <section class="slide" data-slide="15">
+    <section class="slide" data-slide="16">
         <div class="bg-layer" aria-hidden="true">
             <div class="bg-orb orb-gold"></div>
             <div class="bg-orb orb-emerald"></div>
             <div class="bg-grid"></div>
         </div>
         <div class="slide-content">
-            <span class="eyebrow reveal">15 · Synthèse et alignement profil (Caroline Heymes)</span>
+            <span class="eyebrow reveal">16 · Synthèse et alignement profil (Caroline Heymes)</span>
             <h2 class="slide-title reveal reveal-d1">Quinze ans côté métier, <em>ingénierie Data/IA</em> et posture d'intrapreneur</h2>
             <p class="slide-subtitle reveal reveal-d2">
                 Formation EM Lyon, quinze années d'études économiques et métier avant de coder et déployer mes propres pipelines data et IA: je parle naturellement le langage des associés comme celui des équipes techniques.
@@ -1691,7 +1920,7 @@ code {
             </div>
             <div class="slide-footer">
                 <span>IMPULSE DATA x CAROLINE HEYMES | ENTRETIEN FINAL DU 15 DÉCEMBRE 2026</span>
-                <span>15 / 15</span>
+                <span>16 / 16</span>
             </div>
         </div>
     </section>
